@@ -572,7 +572,7 @@
     <p class="sec-sub">Priced up front — no “message me for a price.” Every job below shows its starting price. Tap + for the jobs you need, watch your estimate add up, then send it to John by text or email — or drop it straight into the booking form at the bottom of this page.</p>
 
     <div class="qp-grid" id="qpPriceGrid"></div>
-    <p class="qp-fine"><strong>Draft prices:</strong> the per-job prices in this section are drafts John hasn't signed off on yet — he's reviewing them, and any of them can change before this goes live. Starting prices for standard jobs in a typical home — labor only, parts &amp; materials extra unless noted. Bigger jobs, older plumbing, wall damage hiding behind the problem, or hard-to-reach spots can change the price — John always confirms your final quote in person or by photo <em>before</em> work begins. After-hours emergency calls may carry an extra fee, quoted on the call.</p>
+    <p class="qp-fine"><strong>Starting baseline prices:</strong> the per-job prices in this section are starting baseline prices — prices may vary depending on the job, parts, and conditions. Starting prices for standard jobs in a typical home — labor only, parts &amp; materials extra unless noted. Bigger jobs, older plumbing, wall damage hiding behind the problem, or hard-to-reach spots can change the price — John always confirms your final quote in person or by photo <em>before</em> work begins. After-hours emergency calls may carry an extra fee, quoted on the call.</p>
 
     <div class="qp-builder">
       <div class="qp-panel">
@@ -1423,37 +1423,37 @@
 
   var QP_GROUPS = [
     { id:"plumbing", title:"Plumbing", icon:"wrench", items:[
-      { id:"leak",   name:"Leak or faucet repair",        price:85,  unit:"per fix",  note:"Drips, running taps, supply lines" },
-      { id:"toilet-repair", name:"Toilet repair",        price:95,  unit:"per toilet", note:"Running, leaking, weak flush" },
-      { id:"toilet-swap",   name:"Toilet replacement",   price:185, unit:"per toilet", note:"Labor — toilet itself extra" },
+      { id:"leak",   name:"Leak or faucet repair",        price:60,  unit:"per fix",  note:"Drips, running taps, supply lines" },
+      { id:"toilet-repair", name:"Toilet repair",        price:75,  unit:"per toilet", note:"Running, leaking, weak flush" },
+      { id:"toilet-swap",   name:"Toilet replacement",   price:130, unit:"per toilet", note:"Labor — toilet itself extra" },
       { id:"heater", name:"Water heater replacement",    price:350, unit:"labor",    note:"Same-day in most cases" },
-      { id:"disposal", name:"Garbage disposal install",  price:120, unit:"per unit", note:"Swap-out or brand new" }
+      { id:"disposal", name:"Garbage disposal install",  price:65, unit:"per unit", note:"Swap-out or brand new" }
     ]},
     { id:"electrical", title:"Electrical", icon:"bolt", items:[
       { id:"outlet", name:"Outlet or switch replacement", price:65,  unit:"per outlet", note:"Includes standard device" },
-      { id:"fan",    name:"Ceiling fan install",          price:110, unit:"per fan",    note:"Existing wiring in place" },
-      { id:"fixture",name:"Light fixture install",        price:85,  unit:"per fixture",note:"Swap or new fixture" },
+      { id:"fan",    name:"Ceiling fan install",          price:65, unit:"per fan",    note:"Existing wiring in place" },
+      { id:"fixture",name:"Light fixture install",        price:65,  unit:"per fixture",note:"Swap or new fixture" },
       { id:"trouble",name:"Electrical troubleshooting",   price:75,  unit:"per visit",  note:"Credited toward the repair" }
     ]},
     { id:"paint", title:"Painting & Drywall", icon:"brush", items:[
       { id:"patch",  name:"Drywall patch",                price:75,  unit:"per patch",  note:"Holes, cracks, water stains" },
       { id:"room",   name:"Interior room painting",       price:275, unit:"per room",   note:"Walls, standard room, paint extra" },
-      { id:"trim",   name:"Trim & touch-up painting",     price:150, unit:"per visit",  note:"Doors, trim, scuffs & marks" }
+      { id:"trim",   name:"Trim & touch-up painting",     price:75, unit:"per visit",  note:"Doors, trim, scuffs & marks" }
     ]},
     { id:"appliance", title:"Appliance Repair", icon:"plug", items:[
-      { id:"diag",   name:"Appliance diagnostic visit",   price:75,  unit:"per visit",  note:"Fee credited toward the repair" },
+      { id:"diag",   name:"Appliance diagnostic visit",   price:55,  unit:"per visit",  note:"Fee credited toward the repair" },
       { id:"hookup", name:"Washer / dryer hookup",        price:90,  unit:"per pair",   note:"Hookup & level, hoses extra" }
     ]},
     { id:"house", title:"Around the House", icon:"home", items:[
-      { id:"tv",     name:"TV mounting",                  price:95,  unit:"per TV",     note:"Mount hardware extra" },
+      { id:"tv",     name:"TV mounting",                  price:65,  unit:"per TV",     note:"Mount hardware extra" },
       { id:"lock",   name:"Door lock or hardware swap",   price:65,  unit:"per door",   note:"Deadbolts, handles, hinges" },
-      { id:"furniture", name:"Furniture assembly",        price:75,  unit:"per piece",  note:"Beds, dressers, desks & more" },
-      { id:"hourly", name:"General handyman help",        price:65,  unit:"per hour",   note:"Your list of small jobs, one visit" }
+      { id:"furniture", name:"Furniture assembly",        price:65,  unit:"per piece",  note:"Beds, dressers, desks & more" },
+      { id:"hourly", name:"General handyman help",        price:40,  unit:"per hour",   note:"Your list of small jobs, one visit" }
     ]},
     { id:"yard", title:"Yard & Seasonal", icon:"leaf", items:[
-      { id:"haul",   name:"Yard cleanup / trash haul",    price:150, unit:"per load",   note:"Debris, brush, old furniture" },
-      { id:"gutter", name:"Gutter cleaning",              price:125, unit:"per house",  note:"Single-story homes" },
-      { id:"lights", name:"Christmas light hanging",      price:225, unit:"per house",  note:"You supply the lights · $200–$300 typical · takedown in January" }
+      { id:"haul",   name:"Yard cleanup / trash haul",    price:135, unit:"per load",   note:"Debris, brush, old furniture" },
+      { id:"gutter", name:"Gutter cleaning",              price:75, unit:"per house",  note:"Single-story homes" },
+      { id:"lights", name:"Christmas light hanging",      price:225, unit:"per house",  note:"You supply the lights · starting at $225 · takedown in January" }
     ]}
   ];
 
