@@ -354,6 +354,94 @@
   .sticky-bar a{flex:1; font-size:1.05rem; padding:13px}
   @media (min-width:760px){ .sticky-bar{display:none} }
 
+  /* ---------- Instant Quote (quote builder, folded in) ---------- */
+  .btn-teal{background:var(--teal); color:#fff}
+  .btn-teal:hover{background:#0b5a52}
+  @media (prefers-color-scheme: dark){ .btn-teal{color:#06231f} .btn-teal:hover{background:#5eead4} }
+  header .quote-link{display:none}
+  @media (min-width:760px){ header .quote-link{display:inline-flex} }
+  /* With the extra hero button, stack the hero CTAs 2×2 on phones so none
+     of them hides under the sticky bottom bar. */
+  @media (max-width:560px){
+    .hero .cta-row{display:grid; grid-template-columns:1fr 1fr}
+    .hero .cta-row .btn{padding:12px 10px; font-size:1rem}
+    .hero .wrap{padding:38px 18px 36px}
+    .hero h1{font-size:2.35rem}
+  }
+  .new-pill{
+    display:inline-block; vertical-align:middle; background:var(--accent); color:var(--accent-ink);
+    font-family:"Barlow",sans-serif; font-size:.72rem; font-weight:800; letter-spacing:.08em;
+    text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-left:10px; transform:translateY(-5px);
+  }
+  .qp-grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:4px}
+  @media (min-width:620px){ .qp-grid{grid-template-columns:1fr 1fr} }
+  @media (min-width:960px){ .qp-grid{grid-template-columns:1fr 1fr 1fr} }
+  .qp-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
+  .qp-card h3{display:flex; align-items:center; gap:9px; font-size:1.3rem; font-weight:600; text-transform:uppercase; margin:0 0 10px}
+  .qp-card h3 .ic{width:34px; height:34px; border-radius:9px; display:grid; place-items:center; background:var(--surface-2); color:var(--accent); flex:0 0 auto}
+  .qp-card h3 .ic svg{width:19px; height:19px}
+  .qp-list{list-style:none; margin:0; padding:0}
+  .qp-list li{display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:7px 0; border-top:1px dashed var(--line); font-size:.95rem}
+  .qp-list li:first-child{border-top:none; padding-top:0}
+  .qp-list .svc small{display:block; color:var(--ink-soft); font-size:.8rem}
+  .qp-list .amt{font-weight:700; white-space:nowrap}
+  .qp-list .amt small{font-weight:600; color:var(--ink-soft); font-size:.72rem}
+  .qp-fine{color:var(--ink-soft); font-size:.88rem; margin:12px 0 0; max-width:72ch}
+  .qp-builder{display:grid; gap:18px; margin-top:24px; align-items:start}
+  @media (min-width:900px){ .qp-builder{grid-template-columns:1.35fr .85fr} }
+  .qp-panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .qp-panel h3{font-size:1.35rem; font-weight:600; text-transform:uppercase; margin:0 0 4px}
+  .qp-hint{margin:0 0 14px; color:var(--ink-soft); font-size:.93rem}
+  .qp-group{margin-bottom:18px}
+  .qp-group:last-child{margin-bottom:2px}
+  .qp-group-title{
+    font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1rem;
+    letter-spacing:.07em; text-transform:uppercase; color:var(--accent); margin:0 0 4px;
+  }
+  .qp-row{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px dashed var(--line)}
+  .qp-row:first-of-type{border-top:none}
+  .qp-info{flex:1; min-width:0}
+  .qp-name{font-weight:600; line-height:1.3}
+  .qp-price{font-size:.85rem; color:var(--ink-soft)}
+  .qp-stepper{display:flex; align-items:center; gap:2px; flex:0 0 auto}
+  .qp-stepper button{
+    width:40px; height:40px; min-height:40px; border-radius:10px; border:1px solid var(--line);
+    background:var(--surface-2); color:var(--ink); font-size:19px; font-weight:700; cursor:pointer;
+    display:grid; place-items:center; line-height:1; font-family:inherit;
+  }
+  .qp-stepper button:hover{border-color:var(--accent)}
+  .qp-stepper button:disabled{opacity:.35; cursor:default}
+  .qp-stepper .qty{min-width:30px; text-align:center; font-weight:700; font-size:1.05rem}
+  .qp-line{flex:0 0 74px; text-align:right; font-weight:700}
+  .qp-line.zero{color:var(--ink-soft); font-weight:500}
+  @media (max-width:480px){ .qp-line{display:none} }
+  .qp-summary{position:sticky; top:calc(var(--header-h) + 16px)}
+  @media (max-width:899px){ .qp-summary{position:static} }
+  .qp-empty{color:var(--ink-soft); border:1.5px dashed var(--line); border-radius:11px; padding:14px; text-align:center}
+  .qp-items{list-style:none; margin:0 0 12px; padding:0; display:none}
+  .qp-items li{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-top:1px dashed var(--line)}
+  .qp-items li:first-child{border-top:none}
+  .qp-total{background:var(--surface-2); border-radius:11px; padding:14px 16px; margin-bottom:16px; display:none}
+  .qp-total .lbl{font-size:.8rem; font-weight:700; color:var(--accent); letter-spacing:.05em; text-transform:uppercase}
+  .qp-total .big{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:2rem; line-height:1.15}
+  .qp-total .note{font-size:.85rem; color:var(--ink-soft)}
+  .qp-send{display:grid; gap:9px; margin-top:14px}
+  .qp-send .btn{width:100%}
+  .qp-copied{font-size:.9rem; color:var(--good); font-weight:600; text-align:center; min-height:20px; margin-top:6px}
+  .qp-plan{
+    background:var(--teal); color:#e6f4f1; border-radius:18px; padding:26px 28px; margin-top:24px;
+    display:grid; gap:18px;
+  }
+  @media (min-width:820px){ .qp-plan{grid-template-columns:1.2fr .8fr; align-items:center} }
+  @media (prefers-color-scheme: dark){ .qp-plan{background:#134e4a} }
+  .qp-plan h3{font-size:1.7rem; font-weight:700; text-transform:uppercase; color:#fff; margin:0 0 8px}
+  .qp-plan p{margin:0 0 10px}
+  .qp-plan ul{margin:0; padding-left:19px; display:grid; gap:4px}
+  .qp-plan .amount{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:2.6rem; line-height:1; color:#fff}
+  .qp-plan .per{opacity:.85}
+  .qp-plan .alt{font-size:.92rem; opacity:.85; margin:6px 0 14px}
+  .qp-plan .btn{background:#fff; color:#0f766e; border-color:#fff}
+
   /* ---------- Lightbox ---------- */
   .lightbox{position:fixed; inset:0; z-index:80; background:#08090a; display:none; flex-direction:column}
   .lightbox.open{display:flex}
@@ -379,6 +467,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       (910) 318-9276
     </a>
+    <a class="btn btn-teal btn-sm quote-link" href="#quote">Instant Quote</a>
     <a class="btn btn-accent btn-sm" href="#book">Book a Job</a>
   </div>
 </header>
@@ -393,6 +482,7 @@
     <p class="lede">Plumbing, electrical, carpentry, construction, roofing, appliance repair, and general home repair — done by one certified master tradesman, owner-operated since 2015.</p>
     <div class="cta-row">
       <a class="btn btn-book" href="#book">Book a Job</a>
+      <a class="btn btn-call" href="#quote">Get an Instant Quote</a>
       <a class="btn btn-call" href="tel:+19103189276">Call (910) 318-9276</a>
       <a class="btn btn-call" href="#leave-review">Leave a Review</a>
     </div>
@@ -471,6 +561,99 @@
         <p>The punch list, the odd jobs, the “it broke and I don't know who to call” jobs. If it's in or on your house, ask.</p>
         <span class="book-link">Book a repair →</span>
       </button>
+    </div>
+  </div>
+</section>
+
+<!-- INSTANT QUOTE (new — the folded-in quote builder) -->
+<section id="quote">
+  <div class="wrap">
+    <div class="sec-head"><h2>Instant Quote</h2><span class="new-pill">New</span><div class="rule"></div></div>
+    <p class="sec-sub">Priced up front — no “message me for a price.” Every job below shows its starting price. Tap + for the jobs you need, watch your estimate add up, then send it to John by text or email — or drop it straight into the booking form at the bottom of this page.</p>
+
+    <div class="qp-grid" id="qpPriceGrid"></div>
+    <p class="qp-fine"><strong>Draft prices:</strong> the per-job prices in this section are drafts John hasn't signed off on yet — he's reviewing them, and any of them can change before this goes live. Starting prices for standard jobs in a typical home — labor only, parts &amp; materials extra unless noted. Bigger jobs, older plumbing, wall damage hiding behind the problem, or hard-to-reach spots can change the price — John always confirms your final quote in person or by photo <em>before</em> work begins. After-hours emergency calls may carry an extra fee, quoted on the call.</p>
+
+    <div class="qp-builder">
+      <div class="qp-panel">
+        <h3>1 · Choose your jobs</h3>
+        <p class="qp-hint">Quantities are per job, per room, or per hour where noted.</p>
+        <div id="qpGroups"></div>
+      </div>
+
+      <div class="qp-panel qp-summary" id="qpSummary">
+        <h3>2 · Your estimate</h3>
+        <p class="qp-hint">A starting range — final price confirmed before work starts.</p>
+
+        <div class="qp-empty" id="qpEmpty">Nothing added yet.<br />Tap + on any job to start your quote.</div>
+        <ul class="qp-items" id="qpItems"></ul>
+        <div class="qp-total" id="qpTotal">
+          <div class="lbl">Estimated range</div>
+          <div class="big" id="qpRange">$0 – $0</div>
+          <div class="note">Labor only. Parts &amp; materials extra.</div>
+        </div>
+
+        <h3 style="margin-top:6px">3 · Send it to John</h3>
+        <p class="qp-hint">Add your details so he can confirm the price and get you scheduled.</p>
+        <div class="field">
+          <label for="qName">Your name</label>
+          <input id="qName" type="text" autocomplete="name" placeholder="e.g. Jane Smith" />
+        </div>
+        <div class="field">
+          <label for="qPhone">Your phone</label>
+          <input id="qPhone" type="tel" autocomplete="tel" placeholder="e.g. (910) 555-0123" />
+        </div>
+        <div class="field">
+          <label for="qTown">Town</label>
+          <select id="qTown">
+            <option value="">Choose your town…</option>
+            <option>Laurel Hill</option>
+            <option>Laurinburg</option>
+            <option>Rockingham</option>
+            <option>Hamlet</option>
+            <option>Wagram</option>
+            <option>Ellerbe</option>
+            <option>Southern Pines</option>
+            <option>Pinehurst</option>
+            <option>Aberdeen</option>
+            <option>Maxton</option>
+            <option>Other nearby town</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qNotes">Anything John should know? <span style="color:var(--ink-soft);font-weight:400">(optional)</span></label>
+          <textarea id="qNotes" style="min-height:64px" placeholder="e.g. Kitchen faucet drips all night, worse when the dishwasher runs."></textarea>
+        </div>
+
+        <div class="qp-send">
+          <button class="btn btn-accent" id="qpBookBtn" type="button">Add this quote to my booking ↓</button>
+          <a class="btn btn-teal" id="qpTextBtn" href="sms:+19103189276">Text this quote to John</a>
+          <a class="btn btn-ghost" id="qpEmailBtn" href="mailto:Johnworkhard94@gmail.com">Email this quote</a>
+          <button class="btn btn-ghost" id="qpCopyBtn" type="button">Copy quote details</button>
+        </div>
+        <div class="qp-copied" id="qpMsg" role="status" aria-live="polite"></div>
+        <p class="form-note">Texting or emailing opens your own messaging app with everything filled in — just hit send. Prefer to talk? Call <a href="tel:+19103189276"><strong>(910) 318-9276</strong></a>.</p>
+      </div>
+    </div>
+
+    <!-- HOME CARE PLAN -->
+    <div class="qp-plan">
+      <div>
+        <h3>Never worry about the little stuff again</h3>
+        <p>The Wright Choice Home Care Plan covers one visit a month — the checks and small fixes that keep little problems from turning into expensive ones.</p>
+        <ul>
+          <li>Yard work &amp; trash haul-off</li>
+          <li>Leak, moisture, electrical &amp; HVAC checks</li>
+          <li>Routine services handled on the visit</li>
+          <li>Plan members get <strong>50% off repairs</strong> the visit turns up</li>
+          <li>Seniors, disabled veterans &amp; first responders get priority scheduling</li>
+        </ul>
+      </div>
+      <div>
+        <div><span class="amount">$249</span> <span class="per">/ month</span></div>
+        <div class="alt">or $2,788 / year — save $200 vs. paying monthly.</div>
+        <a class="btn" href="tel:+19103189276">Ask about the plan — (910) 318-9276</a>
+      </div>
     </div>
   </div>
 </section>
@@ -907,6 +1090,7 @@
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     Call
   </a>
+  <a class="btn btn-teal" href="#quote">Instant Quote</a>
   <a class="btn btn-accent" href="#book">Book a Job</a>
 </div>
 
@@ -1227,6 +1411,223 @@
   document.getElementById('copyBtn').addEventListener('click', function(){
     copyText(requestText(fieldVals()), document.getElementById('copyBtn'));
   });
+  /* ---------- Instant Quote builder ---------- */
+  var QP_ICONS = {
+    wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    brush: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.622 17.897-10.68-2.913"/><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"/><path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>',
+    leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+    plug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>'
+  };
+
+  var QP_GROUPS = [
+    { id:"plumbing", title:"Plumbing", icon:"wrench", items:[
+      { id:"leak",   name:"Leak or faucet repair",        price:85,  unit:"per fix",  note:"Drips, running taps, supply lines" },
+      { id:"toilet-repair", name:"Toilet repair",        price:95,  unit:"per toilet", note:"Running, leaking, weak flush" },
+      { id:"toilet-swap",   name:"Toilet replacement",   price:185, unit:"per toilet", note:"Labor — toilet itself extra" },
+      { id:"heater", name:"Water heater replacement",    price:350, unit:"labor",    note:"Same-day in most cases" },
+      { id:"disposal", name:"Garbage disposal install",  price:120, unit:"per unit", note:"Swap-out or brand new" }
+    ]},
+    { id:"electrical", title:"Electrical", icon:"bolt", items:[
+      { id:"outlet", name:"Outlet or switch replacement", price:65,  unit:"per outlet", note:"Includes standard device" },
+      { id:"fan",    name:"Ceiling fan install",          price:110, unit:"per fan",    note:"Existing wiring in place" },
+      { id:"fixture",name:"Light fixture install",        price:85,  unit:"per fixture",note:"Swap or new fixture" },
+      { id:"trouble",name:"Electrical troubleshooting",   price:75,  unit:"per visit",  note:"Credited toward the repair" }
+    ]},
+    { id:"paint", title:"Painting & Drywall", icon:"brush", items:[
+      { id:"patch",  name:"Drywall patch",                price:75,  unit:"per patch",  note:"Holes, cracks, water stains" },
+      { id:"room",   name:"Interior room painting",       price:275, unit:"per room",   note:"Walls, standard room, paint extra" },
+      { id:"trim",   name:"Trim & touch-up painting",     price:150, unit:"per visit",  note:"Doors, trim, scuffs & marks" }
+    ]},
+    { id:"appliance", title:"Appliance Repair", icon:"plug", items:[
+      { id:"diag",   name:"Appliance diagnostic visit",   price:75,  unit:"per visit",  note:"Fee credited toward the repair" },
+      { id:"hookup", name:"Washer / dryer hookup",        price:90,  unit:"per pair",   note:"Hookup & level, hoses extra" }
+    ]},
+    { id:"house", title:"Around the House", icon:"home", items:[
+      { id:"tv",     name:"TV mounting",                  price:95,  unit:"per TV",     note:"Mount hardware extra" },
+      { id:"lock",   name:"Door lock or hardware swap",   price:65,  unit:"per door",   note:"Deadbolts, handles, hinges" },
+      { id:"furniture", name:"Furniture assembly",        price:75,  unit:"per piece",  note:"Beds, dressers, desks & more" },
+      { id:"hourly", name:"General handyman help",        price:65,  unit:"per hour",   note:"Your list of small jobs, one visit" }
+    ]},
+    { id:"yard", title:"Yard & Seasonal", icon:"leaf", items:[
+      { id:"haul",   name:"Yard cleanup / trash haul",    price:150, unit:"per load",   note:"Debris, brush, old furniture" },
+      { id:"gutter", name:"Gutter cleaning",              price:125, unit:"per house",  note:"Single-story homes" },
+      { id:"lights", name:"Christmas light hanging",      price:225, unit:"per house",  note:"You supply the lights · $200–$300 typical · takedown in January" }
+    ]}
+  ];
+
+  var qpById = {};
+  QP_GROUPS.forEach(function(g){ g.items.forEach(function(it){ qpById[it.id]=it; }); });
+  var qpQty = {};
+
+  function qpMoney(n){ return "$" + n.toLocaleString("en-US"); }
+  function qpEsc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  var qpPriceGrid = document.getElementById("qpPriceGrid");
+  qpPriceGrid.innerHTML = QP_GROUPS.map(function(g){
+    var lis = g.items.map(function(it){
+      return '<li><span class="svc">' + qpEsc(it.name) + '<small>' + qpEsc(it.note) + '</small></span>' +
+             '<span class="amt"><small>from</small> ' + qpMoney(it.price) + '</span></li>';
+    }).join("");
+    return '<div class="qp-card"><h3><span class="ic">' + QP_ICONS[g.icon] + '</span>' + qpEsc(g.title) + '</h3>' +
+           '<ul class="qp-list">' + lis + '</ul></div>';
+  }).join("");
+
+  var qpGroupsEl = document.getElementById("qpGroups");
+  qpGroupsEl.innerHTML = QP_GROUPS.map(function(g){
+    var rows = g.items.map(function(it){
+      return '<div class="qp-row">' +
+        '<div class="qp-info"><div class="qp-name">' + qpEsc(it.name) + '</div>' +
+        '<div class="qp-price">from ' + qpMoney(it.price) + ' · ' + qpEsc(it.unit) + '</div></div>' +
+        '<div class="qp-stepper">' +
+          '<button type="button" data-qact="dec" data-qid="' + it.id + '" aria-label="Remove one ' + qpEsc(it.name) + '">−</button>' +
+          '<span class="qty" id="qpqty-' + it.id + '">0</span>' +
+          '<button type="button" data-qact="inc" data-qid="' + it.id + '" aria-label="Add one ' + qpEsc(it.name) + '">+</button>' +
+        '</div>' +
+        '<div class="qp-line zero" id="qpline-' + it.id + '">—</div>' +
+      '</div>';
+    }).join("");
+    return '<div class="qp-group"><p class="qp-group-title">' + qpEsc(g.title) + '</p>' + rows + '</div>';
+  }).join("");
+
+  var qpEmpty = document.getElementById("qpEmpty"),
+      qpItems = document.getElementById("qpItems"),
+      qpTotal = document.getElementById("qpTotal"),
+      qpRange = document.getElementById("qpRange"),
+      qpMsg = document.getElementById("qpMsg");
+
+  function qpTotals(){
+    var low = 0, count = 0, lines = [];
+    Object.keys(qpQty).forEach(function(id){
+      var n = qpQty[id] || 0;
+      if (n > 0){
+        var it = qpById[id];
+        low += it.price * n;
+        count += n;
+        lines.push({ it: it, n: n, amt: it.price * n });
+      }
+    });
+    var high = Math.round(low * 1.3 / 5) * 5;
+    return { low: low, high: high, count: count, lines: lines };
+  }
+
+  function qpQuoteText(){
+    var t = qpTotals();
+    var name = document.getElementById("qName").value.trim();
+    var phone = document.getElementById("qPhone").value.trim();
+    var town = document.getElementById("qTown").value;
+    var notes = document.getElementById("qNotes").value.trim();
+    var out = [];
+    out.push("Hi John — quote request from The Wright Choice app:");
+    out.push("");
+    if (t.lines.length){
+      t.lines.forEach(function(l){
+        out.push("• " + l.it.name + " × " + l.n + " — " + qpMoney(l.amt));
+      });
+      out.push("");
+      out.push("Estimated range: " + qpMoney(t.low) + " – " + qpMoney(t.high) + " (labor, starting prices — final quote to confirm)");
+    } else {
+      out.push("Jobs: (not picked yet — see notes)");
+    }
+    out.push("");
+    if (name) out.push("Name: " + name);
+    if (phone) out.push("Phone: " + phone);
+    if (town) out.push("Town: " + town);
+    if (notes) out.push("Notes: " + notes);
+    return out.join("\n");
+  }
+
+  function qpRefresh(){
+    var t = qpTotals();
+    Object.keys(qpById).forEach(function(id){
+      var n = qpQty[id] || 0;
+      var qEl = document.getElementById("qpqty-" + id);
+      var lEl = document.getElementById("qpline-" + id);
+      if (qEl) qEl.textContent = n;
+      if (lEl){
+        if (n > 0){ lEl.textContent = qpMoney(qpById[id].price * n); lEl.classList.remove("zero"); }
+        else { lEl.textContent = "—"; lEl.classList.add("zero"); }
+      }
+    });
+    qpGroupsEl.querySelectorAll('button[data-qact="dec"]').forEach(function(b){
+      b.disabled = !(qpQty[b.getAttribute("data-qid")] > 0);
+    });
+
+    if (t.count === 0){
+      qpEmpty.style.display = "block";
+      qpItems.style.display = "none";
+      qpTotal.style.display = "none";
+      qpItems.innerHTML = "";
+    } else {
+      qpEmpty.style.display = "none";
+      qpItems.style.display = "block";
+      qpTotal.style.display = "block";
+      qpItems.innerHTML = t.lines.map(function(l){
+        return "<li><span>" + qpEsc(l.it.name) + " × " + l.n + "</span><span><strong>" + qpMoney(l.amt) + "</strong></span></li>";
+      }).join("");
+      qpRange.textContent = qpMoney(t.low) + " – " + qpMoney(t.high);
+    }
+
+    var body = encodeURIComponent(qpQuoteText());
+    document.getElementById("qpTextBtn").href = "sms:+19103189276?&body=" + body;
+    document.getElementById("qpEmailBtn").href = "mailto:Johnworkhard94@gmail.com?subject=" +
+      encodeURIComponent("Quote request — The Wright Choice") + "&body=" + body;
+  }
+
+  qpGroupsEl.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-qact]") : null;
+    if (!b) return;
+    var id = b.getAttribute("data-qid");
+    var act = b.getAttribute("data-qact");
+    var n = qpQty[id] || 0;
+    if (act === "inc") n = Math.min(n + 1, 20);
+    if (act === "dec") n = Math.max(n - 1, 0);
+    qpQty[id] = n;
+    qpMsg.textContent = "";
+    qpRefresh();
+  });
+
+  ["qName","qPhone","qTown","qNotes"].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("input", qpRefresh);
+    el.addEventListener("change", qpRefresh);
+  });
+
+  document.getElementById("qpCopyBtn").addEventListener("click", function(){
+    copyText(qpQuoteText(), null);
+    qpMsg.textContent = "Copied — paste it into a text or message to John.";
+  });
+
+  document.getElementById("qpBookBtn").addEventListener("click", function(){
+    var t = qpTotals();
+    var name = document.getElementById("qName").value.trim();
+    var phone = document.getElementById("qPhone").value.trim();
+    if (name) document.getElementById("fName").value = name;
+    if (phone) document.getElementById("fPhone").value = phone;
+    if (!serviceSel.value){
+      for (var i=0;i<serviceSel.options.length;i++){
+        if (serviceSel.options[i].text === "General Home Repair"){ serviceSel.selectedIndex = i; break; }
+      }
+    }
+    var lines = [];
+    if (t.lines.length){
+      lines.push("Quote built on the app:");
+      t.lines.forEach(function(l){ lines.push("• " + l.it.name + " × " + l.n + " — " + qpMoney(l.amt)); });
+      lines.push("Estimated range: " + qpMoney(t.low) + " – " + qpMoney(t.high) + " (labor, starting prices)");
+    } else {
+      lines.push("Quote built on the app: no jobs picked yet.");
+    }
+    var town = document.getElementById("qTown").value;
+    var notes = document.getElementById("qNotes").value.trim();
+    if (town) lines.push("Town: " + town);
+    if (notes) lines.push("Notes: " + notes);
+    document.getElementById("fMsg").value = lines.join("\n");
+    document.getElementById("book").scrollIntoView({behavior:"smooth"});
+    qpMsg.textContent = "Added to the booking form at the bottom — check it and hit Send Booking Request.";
+  });
+
+  qpRefresh();
 })();
 </script>
 </body>
